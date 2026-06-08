@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="26.172432">
+<testsuite name="login.spec.js" timestamp="2026-06-08T08:13:43.548Z" hostname="chromium" tests="2" failures="0" skipped="0" time="22.722" errors="0">
+<testcase name="OrangeHRM login automation › logs in with valid credentials" classname="login.spec.js" time="16.127">
+</testcase>
+<testcase name="OrangeHRM login automation › shows an error for invalid credentials" classname="login.spec.js" time="6.595">
+</testcase>
+</testsuite>
+</testsuites>

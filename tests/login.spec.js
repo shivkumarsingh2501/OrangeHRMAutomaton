@@ -1,23 +1,26 @@
-import {test, expect} from '@playwright/test';
-import { LoginPage } from '../pages/login.page.js';
-import testData from '../fixtures/testData.json' with { type: 'json' };
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/loginPage.js';
+import { config } from '../utils/config.js';
 
+test.describe('OrangeHRM login automation', () => {
+  test('logs in with valid credentials', async ({ page }) => {
+    const loginPage = new LoginPage(page);
 
-test.describe("OrangeHRM Login Tests", ()=>{
-    testData.forEach((data,index) => {
-        test(`Login Test ${index + 1} - ${data.expected}`, async ({page}) => {
+    await loginPage.navigate(config.baseUrl);
+    await loginPage.login(config.username, config.password);
+    await loginPage.clickLogin();
 
-            const loginPage = new LoginPage(page);
-            await loginPage.navigate()
-            await loginPage.login(data.username, data.password);
-            await loginPage.clickLogin()
-            if(data.expected ==='success'){
-                await loginPage.isDashboardVisible()
-            }else{
-                const error = await loginPage.getErrorMessage()
-                expect(error.toLowerCase()).toContain(data.expected.toLowerCase());
-            }
-        });
-    });
+    await expect(loginPage.dashboardText).toBeVisible();
+    await expect(page).toHaveURL(/dashboard/i);
+  });
 
+  test('shows an error for invalid credentials', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+
+    await loginPage.navigate(config.baseUrl);
+    await loginPage.login(config.username, 'wrongPassword');
+    await loginPage.clickLogin();
+
+    await expect(loginPage.validationMessage).toContainText(/Invalid credentials/i);
+  });
 });
